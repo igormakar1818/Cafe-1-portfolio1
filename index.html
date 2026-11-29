@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurelia Roastery — Мистецтво досконалої кави</title>
+  <meta name="description" content="Aurelia Roastery — specialty coffee салон у Києві: ексклюзивні мікролоти, авторське обсмаження та тиха розкіш кожної деталі.">
+  <meta name="theme-color" content="#0D0B07">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Ccircle cx='16' cy='16' r='14.5' stroke='%23E8C177'/%3E%3Cpath d='M16 6L21 24H18.4L17.2 19.5H14.8L13.6 24H11L16 6ZM16 11.2L15.1 17.5H16.9L16 11.2Z' fill='%23E8C177'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+/* ==========================================================================
+   Aurelia Roastery — об'єднаний адаптивний дизайн
+   Mobile-first: < 768px = мобільний макет, ≥ 768px = макет для комп'ютерів
+   Брейкпоінти: 640 (шапка/кнопка) · 768 (зміна макета) · 1024 (повна навігація, 12-колонкова сітка)
+   ========================================================================== */
+
+/* ---------- Design tokens (з оригінальних файлів) ---------- */
+:root {
+  --primary: #E8C177;
+  --on-primary: #261900;
+  --primary-container: #C8A45D;
+  --surface: #110E09;
+  --s-lowest: #0D0B07;
+  --s-low: #1A1510;
+  --s-mid: #221A14;
+  --s-high: #2D221A;
+  --on-surface: #F8EFE7;
+  --on-variant: #D1C5B4;
+  --outline: #9A8F80;
+  --outline-variant: #4D4639;
+  --error: #FFB4AB;
+
+  --line-20: rgba(77, 70, 57, .2);
+  --line-30: rgba(77, 70, 57, .3);
+  --line-40: rgba(77, 70, 57, .4);
+  --gold-30: rgba(232, 193, 119, .3);
+  --gold-40: rgba(232, 193, 119, .4);
+  --gold-50: rgba(232, 193, 119, .5);
+  --gold-60: rgba(232, 193, 119, .6);
+  --gold-70: rgba(232, 193, 119, .7);
+
+  --ff-d: "Cormorant", Georgia, serif;
+  --ff-b: "PT Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --t-state: 200ms;
+  --t-surface: 450ms;
+  --ease-state: cubic-bezier(.25, .1, .25, 1);
+  --ease-surface: cubic-bezier(.2, 0, 0, 1);
+
+  --header-h: 64px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; border: 0 solid transparent; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  background: var(--surface);
+}
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--ff-b);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+body.is-locked { overflow: hidden; padding-right: var(--sbw, 0px); }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; margin: 0; }
+button { background: transparent; padding: 0; cursor: pointer; text-align: inherit; -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--primary); color: var(--on-primary); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.skip-link {
+  position: fixed; left: 16px; top: -64px; z-index: 200;
+  padding: 10px 16px; background: var(--primary); color: var(--on-primary);
+  font: 700 14px/20px var(--ff-b); transition: top .2s;
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- Typography tokens ---------- */
+.ff-d { font-family: var(--ff-d); }
+.ff-b { font-family: var(--ff-b); }
+
+.t-display-lg   { font-size: 32px; line-height: 38px; letter-spacing: -.25px; font-weight: 600; }
+.t-display-md   { font-size: 28px; line-height: 34px; letter-spacing: 0;      font-weight: 600; }
+.t-headline-lg  { font-size: 26px; line-height: 32px; letter-spacing: 0;      font-weight: 600; }
+.t-headline-md  { font-size: 26px; line-height: 32px; letter-spacing: 0;      font-weight: 600; }
+.t-title-lg     { font-size: 22px; line-height: 28px; letter-spacing: .1px;   font-weight: 600; }
+.t-title-md     { font-size: 18px; line-height: 26px; letter-spacing: .1px;   font-weight: 700; }
+.t-body-lg      { font-size: 18px; line-height: 28px; letter-spacing: .15px;  font-weight: 400; }
+.t-body-md      { font-size: 16px; line-height: 24px; letter-spacing: .15px;  font-weight: 400; }
+.t-label-lg     { font-size: 14px; line-height: 20px; letter-spacing: .8px;   font-weight: 700; }
+.t-label-sm     { font-size: 12px; line-height: 16px; letter-spacing: 1.2px;  font-weight: 500; }
+
+.tr-widest { letter-spacing: .1em; }
+.tr-wider  { letter-spacing: .05em; }
+.uc { text-transform: uppercase; }
+.tnum { font-variant-numeric: tabular-nums; }
+.c-primary { color: var(--primary); }
+.c-variant { color: var(--on-variant); }
+.c-outline { color: var(--outline); }
+.c-on { color: var(--on-surface); }
+
+h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Material Symbols */
+.material-symbols-outlined {
+  display: inline-block; width: 1em; height: 1em;
+  line-height: 1 !important; box-sizing: content-box;
+  overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+}
+.ms-18 { font-size: 18px; }
+.ms-26 { font-size: 26px; }
+.ms-36 { font-size: 36px; }
+
+/* ---------- Мобільний / десктопний вміст ---------- */
+.m-only { display: inline; }
+.m-only-b { display: block; }
+.d-only, .d-only-b { display: none; }
+.hs-only { display: inline; }
+.hl-only { display: none; }
+
+/* ---------- Layout ---------- */
+.page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface); }
+.main { flex: 1; }
+.container { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
+
+.section { padding-block: 64px; border-top: 1px solid var(--line-20); }
+.section--base { background: var(--surface); }
+.section--low { background: var(--s-low); }
+.section--mid { background: var(--s-mid); }
+.section--lowest { background: var(--s-lowest); }
+
+.eyebrow { display: flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; flex: none; width: 24px; height: 1px; background: var(--primary); }
+
+.sec-head { display: flex; flex-direction: column; gap: 10px; }
+.sec-row { display: flex; flex-direction: column; gap: 24px; margin-bottom: 24px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 24px; border-radius: 2px;
+  background: var(--primary); color: var(--on-primary);
+  font: 700 14px/20px var(--ff-b); letter-spacing: .1em; text-transform: uppercase; text-align: center;
+  transition: background-color var(--t-state) var(--ease-state), color var(--t-state) var(--ease-state),
+              border-color var(--t-state) var(--ease-state), transform 150ms var(--ease-state);
+}
+.btn:hover { background: var(--primary-container); }
+.btn:active { transform: scale(.98); }
+.btn--block { width: 100%; }
+.btn--secondary {
+  border: 1px solid var(--gold-60); background: rgba(13, 11, 7, .7); color: var(--primary);
+}
+.btn--secondary:hover { background: var(--primary); color: var(--on-primary); }
+
+.btn--header { padding: 8px 16px; font-size: 12px; line-height: 16px; font-weight: 500; }
+
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 2px;
+  border: 1px solid var(--outline-variant); background: var(--s-mid); color: var(--on-surface);
+  transition: border-color var(--t-state) var(--ease-state), color var(--t-state) var(--ease-state), transform 150ms;
+}
+.icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+.icon-btn:active { transform: scale(.94); }
+.icon-btn--low { background: var(--s-low); }
+
+.link-hover { transition: color var(--t-state) var(--ease-state); }
+.link-hover:hover { color: var(--primary); }
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(13, 11, 7, .95);
+  border-bottom: 1px solid var(--line-30);
+}
+.header__bar { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.header__actions { display: flex; align-items: center; gap: 10px; }
+
+.logo { display: flex; align-items: center; gap: 10px; flex: none; color: var(--primary); }
+.logo__mark { width: 28px; height: 28px; flex: none; }
+.logo__text { display: flex; flex-direction: column; }
+.logo__name { color: var(--on-surface); letter-spacing: .1em; text-transform: uppercase; line-height: 1; }
+.logo__sub { color: var(--primary); letter-spacing: .1em; text-transform: uppercase; }
+
+.nav { display: none; align-items: center; gap: 32px; }
+.nav__link { color: var(--on-variant); transition: color var(--t-state) var(--ease-state); }
+.nav__link:hover { color: var(--primary); }
+.nav__link.is-active { color: var(--on-surface); }
+.nav__link.is-active:hover { color: var(--primary); }
+
+/* Mobile drawer */
+.drawer {
+  position: absolute; top: 100%; left: 0; right: 0; /* поверх контенту, не зсуває розкладку під час закриття */
+  display: grid; grid-template-rows: 0fr; visibility: hidden;
+  background: var(--s-lowest);
+  transition: grid-template-rows .35s var(--ease-surface), visibility 0s linear .35s;
+}
+.drawer.is-open { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.drawer__clip { overflow: hidden; min-height: 0; }
+.drawer__inner { padding: 20px; border-top: 1px solid var(--line-30); border-bottom: 1px solid var(--line-30); }
+.drawer__nav { display: flex; flex-direction: column; gap: 14px; max-width: 1280px; margin-inline: auto; }
+.drawer__link { padding-block: 4px; color: var(--on-variant); transition: color var(--t-state) var(--ease-state); }
+.drawer__link.is-active { color: var(--on-surface); }
+.drawer__link:hover { color: var(--primary); }
+.drawer__cta { margin-top: 8px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: 580px; display: flex; align-items: flex-end;
+  background: var(--s-lowest); overflow: hidden; border-top: 0;
+}
+.hero__bg { position: absolute; inset: 0; }
+.hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: right; }
+.hero__shade { position: absolute; inset: 0; }
+.hero__shade--m { background: linear-gradient(to top, #0D0B07 0%, rgba(13, 11, 7, .85) 50%, rgba(13, 11, 7, .3) 100%); }
+.hero__shade--r, .hero__shade--t { display: none; }
+.hero__container { position: relative; z-index: 10; padding-top: 96px; padding-bottom: 48px; }
+.hero__inner { display: flex; flex-direction: column; gap: 20px; }
+.hero__title { color: var(--on-surface); text-transform: uppercase; letter-spacing: -.025em; text-wrap: balance; }
+.hero__text { color: var(--on-variant); }
+.hero__actions { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+
+/* ---------- About ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.about__frame { padding: 10px; border: 1px solid var(--gold-30); border-radius: 2px; background: var(--s-mid); }
+.about__img { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 2px; background: var(--s-lowest); }
+.about__img img { width: 100%; height: 100%; object-fit: cover; }
+.about__body { display: flex; flex-direction: column; gap: 16px; }
+.about__lead { max-width: 65ch; }
+.stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  margin-top: 4px; padding-top: 20px; border-top: 1px solid var(--line-40);
+}
+.stat { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stat__num { color: var(--primary); font-variant-numeric: tabular-nums; }
+
+/* ---------- Menu ---------- */
+.tabs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px;
+  border-radius: 2px; background: var(--s-mid); border: 1px solid var(--line-40);
+}
+.tab {
+  padding: 8px 4px; border-radius: 2px; text-align: center; color: var(--on-variant);
+  transition: background-color var(--t-state) var(--ease-state), color var(--t-state) var(--ease-state);
+}
+.tab[aria-selected="true"] { background: var(--primary); color: var(--on-primary); }
+
+.cards { display: flex; flex-direction: column; gap: 20px; }
+.card {
+  display: flex; flex-direction: column; background: var(--s-mid);
+  border: 1px solid var(--line-40); border-radius: 2px; overflow: hidden;
+  transition: border-color var(--t-surface) var(--ease-surface);
+}
+.card__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--s-lowest); }
+.card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-surface) var(--ease-surface); }
+.card__body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.card__text { display: flex; flex-direction: column; gap: 12px; }
+.card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.price { flex: none; color: var(--primary); font-variant-numeric: tabular-nums; }
+.card__tag { color: var(--primary); padding-top: 10px; border-top: 1px solid var(--line-30); }
+.card.is-entering { animation: cardIn .5s var(--ease-surface) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes cardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Experience ---------- */
+.exp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.exp__intro { display: flex; flex-direction: column; gap: 10px; }
+.pillars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.pillar {
+  display: flex; flex-direction: column; gap: 10px; padding: 24px;
+  background: var(--s-low); border: 1px solid var(--line-30); border-radius: 2px;
+  transition: border-color var(--t-surface) var(--ease-surface), transform var(--t-surface) var(--ease-surface);
+}
+.pillar__head { display: flex; align-items: center; gap: 12px; }
+.pillar__head .material-symbols-outlined { color: var(--primary); flex: none; }
+
+/* ---------- Gallery ---------- */
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.gal {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; cursor: zoom-in;
+  border: 1px solid var(--line-30); border-radius: 2px; background: var(--s-mid);
+}
+.gal--wide { grid-column: span 2; }
+.gal__media { position: relative; overflow: hidden; aspect-ratio: 3 / 4; }
+.gal--wide .gal__media { aspect-ratio: 16 / 10; }
+.gal__media img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform var(--t-surface) var(--ease-surface);
+}
+.gal__cap {
+  position: absolute; inset-inline: 0; bottom: 0; padding: 12px;
+  background: linear-gradient(to top, #0D0B07, rgba(13, 11, 7, .85), transparent);
+  pointer-events: none;
+}
+.gal--wide .gal__cap { padding: 16px; background: linear-gradient(to top, #0D0B07, rgba(13, 11, 7, .8), transparent); }
+.gal__kicker { display: block; color: var(--primary); }
+.gal__title { display: block; color: var(--on-surface); }
+.gal--sm .gal__title { font-size: 18px; line-height: 26px; font-weight: 700; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center;
+  padding: 72px 16px 24px; background: rgba(13, 11, 7, .95);
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s var(--ease-state), visibility 0s linear .3s;
+}
+.lightbox.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+.lightbox__figure { display: flex; flex-direction: column; gap: 12px; max-width: min(1100px, 100%); max-height: 100%; min-width: 0; }
+.lightbox__frame { padding: 8px; border: 1px solid var(--gold-30); border-radius: 2px; background: var(--s-mid); }
+.lightbox__frame img {
+  max-width: 100%; max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px);
+  width: auto; height: auto; margin-inline: auto; border-radius: 2px;
+  transition: opacity .25s var(--ease-state);
+}
+.lightbox__frame img.is-swapping { opacity: 0; }
+.lightbox__cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.lightbox__cap #lightbox-count { margin-left: auto; }
+.lightbox__close { position: absolute; top: 16px; right: 16px; }
+.lightbox__nav { position: absolute; bottom: 16px; }
+.lightbox__nav--prev { left: 16px; }
+.lightbox__nav--next { right: 16px; }
+
+/* ---------- Contacts ---------- */
+.contacts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.contacts__info { display: flex; flex-direction: column; gap: 32px; }
+.info-grid { display: flex; flex-direction: column; gap: 20px; }
+.info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.socials { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 2px; }
+.socials a { color: var(--on-variant); }
+.socials__dot { color: var(--outline-variant); }
+.reserve {
+  display: flex; flex-direction: column; gap: 16px; padding: 24px;
+  background: var(--s-mid); border: 1px solid var(--gold-40); border-radius: 2px;
+}
+.reserve__text { display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--s-lowest); border-top: 1px solid var(--line-30); padding-block: 40px; }
+.footer__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.logo--footer .logo__mark { width: 26px; height: 26px; }
+.logo--footer .logo__name { color: var(--primary); line-height: 28px; }
+.logo--footer .logo__sub { color: var(--on-variant); }
+.footer__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.footer__nav a { color: var(--on-variant); }
+.footer__meta { display: flex; flex-direction: column; gap: 4px; }
+
+/* ---------- Modal ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(13, 11, 7, .9); overflow-y: auto;
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s var(--ease-state), visibility 0s linear .3s;
+}
+.modal.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+.modal__panel {
+  width: 100%; max-width: 384px; margin-block: auto;
+  display: flex; flex-direction: column; gap: 20px; padding: 24px;
+  background: var(--s-mid); border: 1px solid var(--gold-50); border-radius: 2px;
+  transform: translateY(16px) scale(.98); transition: transform .4s var(--ease-surface);
+}
+.modal.is-open .modal__panel { transform: none; }
+.modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.modal__title { display: flex; flex-direction: column; gap: 4px; }
+
+.form { display: flex; flex-direction: column; gap: 16px; }
+.form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.input {
+  width: 100%; padding: 12px; border-radius: 2px; background: var(--s-lowest);
+  border: 1px solid var(--outline-variant); color: var(--on-surface);
+  appearance: none; -webkit-appearance: none; outline: none; color-scheme: dark;
+  transition: border-color var(--t-state) var(--ease-state);
+}
+.input[name="name"] { padding-inline: 16px; }
+.input::placeholder { color: #6b7280; }
+.input:focus { border-color: var(--primary); }
+.input--select {
+  padding-right: 34px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%239A8F80' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 8px center; background-repeat: no-repeat; background-size: 20px;
+}
+.input--select option { background: var(--s-mid); color: var(--on-surface); }
+.field__error { display: none; color: var(--error); letter-spacing: .02em; }
+.field.has-error .input { border-color: var(--error); }
+.field.has-error .field__error { display: block; animation: shake .35s var(--ease-state); }
+@keyframes shake { 20% { transform: translateX(-4px); } 60% { transform: translateX(4px); } 100% { transform: none; } }
+.form__submit { margin-top: 4px; }
+.form__submit[disabled] { opacity: .7; cursor: progress; }
+
+.success { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-block: 16px; text-align: center; animation: cardIn .45s var(--ease-surface) both; }
+.success > .material-symbols-outlined { color: var(--primary); }
+.success__demo { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line-30); color: var(--outline); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 150; max-width: calc(100vw - 32px);
+  padding: 12px 20px; border-radius: 2px; text-align: center;
+  background: var(--s-high); color: var(--on-surface); border: 1px solid var(--gold-40);
+  transform: translate(-50%, 16px); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .3s var(--ease-state), transform .3s var(--ease-surface), visibility 0s linear .3s;
+}
+.toast.is-show { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition-delay: 0s; }
+
+/* ---------- Reveal-анімації ---------- */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease-surface), transform .7s var(--ease-surface); transition-delay: var(--d, 0ms); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+.js .card.reveal.is-visible { transition: opacity .7s var(--ease-surface) var(--d, 0ms), transform .7s var(--ease-surface) var(--d, 0ms), border-color var(--t-surface) var(--ease-surface); }
+
+/* ==========================================================================
+   ≥ 640px
+   ========================================================================== */
+@media (min-width: 640px) {
+  .hs-only { display: none; }
+  .hl-only { display: inline; }
+  .btn--header { padding: 14px 28px; font-size: 14px; line-height: 20px; font-weight: 700; }
+  .icon-btn.burger { width: 44px; height: 44px; }
+  .header__actions { gap: 12px; }
+}
+
+/* ==========================================================================
+   ≥ 768px — макет для комп'ютерів
+   ========================================================================== */
+@media (min-width: 768px) {
+  :root { --header-h: 80px; }
+  .container { padding-inline: 24px; }
+
+  .m-only, .m-only-b { display: none; }
+  .d-only { display: inline; }
+  .d-only-b { display: block; }
+
+  /* Typography */
+  .t-display-lg  { font-size: 64px; line-height: 70px; letter-spacing: -.5px; }
+  .t-display-md  { font-size: 48px; line-height: 54px; letter-spacing: -.25px; }
+  .t-headline-lg { font-size: 36px; line-height: 44px; }
+  .tr-widest { letter-spacing: .1em; }
+  .hero__title { letter-spacing: -.025em; }
+
+  .section { padding-block: 80px; }
+  .eyebrow { gap: 12px; }
+  .eyebrow::before { width: 32px; }
+  .eyebrow--hero::before { width: 40px; }
+  .sec-head { gap: 12px; }
+  .sec-row { flex-direction: row; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; }
+  .sec-row__note { max-width: 448px; }
+
+  .btn { padding: 14px 28px; }
+  .btn--secondary { background: rgba(13, 11, 7, .6); }
+  .btn--block { width: auto; }
+  .drawer__cta { width: 100%; padding-block: 12px; }
+
+  /* Header */
+  .header__bar { gap: 24px; }
+  .logo { gap: 12px; }
+  .logo__mark { width: 32px; height: 32px; }
+  .drawer__inner { padding: 24px; }
+  .drawer__nav { gap: 16px; }
+
+  /* Hero */
+  .hero { min-height: 680px; align-items: center; }
+  .hero__shade--m { display: none; }
+  .hero__shade--r {
+    display: block;
+    background: linear-gradient(to right, #0D0B07, rgba(13, 11, 7, .85), rgba(13, 11, 7, .2));
+  }
+  .hero__shade--t {
+    display: block;
+    background: linear-gradient(to top, #110E09, transparent, rgba(13, 11, 7, .4));
+  }
+  .hero__bg img { object-position: center; }
+  .hero__container { padding-block: 96px; }
+  .hero__inner { max-width: 672px; align-items: flex-start; gap: 24px; }
+  .hero__text { font-size: 18px; line-height: 28px; max-width: 65ch; }
+  .hero__actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 8px; }
+
+  /* About */
+  .about { gap: 48px; }
+  .about__frame { padding: 12px; }
+  .about__body { gap: 24px; }
+  .stats { gap: 24px; margin-top: 8px; padding-top: 24px; }
+  .stat__label { letter-spacing: .05em; }
+
+  /* Menu */
+  .tabs { display: inline-flex; gap: 8px; align-self: flex-start; }
+  .tab { padding: 8px 16px; }
+  .tab:not([aria-selected="true"]):hover { color: var(--on-surface); }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+  .card { height: 100%; }
+  .card:hover { border-color: var(--gold-70); }
+  .card:hover .card__media img { transform: scale(1.05); }
+  .card__body { padding: 24px; gap: 16px; justify-content: space-between; }
+  .card__text { gap: 8px; }
+  .card__tag { padding-top: 12px; }
+
+  /* Experience */
+  .exp { gap: 48px; }
+  .exp__intro { gap: 16px; }
+  .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+  .pillar { height: 100%; padding: 32px; gap: 16px; justify-content: space-between; }
+  .pillar:hover { border-color: var(--gold-40); transform: translateY(-3px); }
+  .pillar__head { flex-direction: column; align-items: flex-start; gap: 12px; }
+
+  /* Gallery */
+  .gallery { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .gal--wide { grid-column: span 12; }
+  .gal--sm { grid-column: span 6; }
+  .gal:hover .gal__media img { transform: scale(1.05); }
+  .gal__cap, .gal--wide .gal__cap { padding: 20px; background: linear-gradient(to top, #0D0B07, rgba(13, 11, 7, .8), transparent); }
+  .gal--wide .gal__cap { padding: 24px; }
+  .gal__kicker { margin-bottom: 4px; }
+  .gal--sm .gal__title { font-size: 22px; line-height: 28px; font-weight: 600; }
+  .lightbox { padding: 72px 72px 32px; }
+  .lightbox__nav { top: 50%; bottom: auto; transform: translateY(-50%); }
+  .lightbox__nav:active { transform: translateY(-50%) scale(.94); }
+  .lightbox__nav--prev { left: 20px; }
+  .lightbox__nav--next { right: 20px; }
+
+  /* Contacts */
+  .contacts { gap: 48px; }
+  .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .info { gap: 8px; }
+  .socials { padding-top: 4px; }
+  .reserve { padding: 32px; gap: 24px; }
+  .btn--reserve { align-self: flex-start; gap: 10px; padding: 16px 32px; }
+  .btn--reserve .material-symbols-outlined { margin-right: 0; }
+
+  /* Footer */
+  .footer { padding-block: 56px; }
+  .footer__inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; }
+  .logo--footer .logo__mark { width: 28px; height: 28px; }
+  .logo--footer .logo__name { line-height: 1; }
+  .footer__nav { gap: 24px; }
+  .footer__meta { align-items: flex-end; text-align: right; }
+
+  /* Modal */
+  .modal { padding: 24px; }
+  .modal__panel { max-width: 448px; gap: 24px; padding: 32px; }
+  .form__row { gap: 16px; }
+  .input { padding-inline: 16px; }
+  .input--select { padding-right: 38px; }
+  .form__submit { margin-top: 8px; width: 100%; }
+}
+
+/* ==========================================================================
+   ≥ 1024px
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .container { padding-inline: 40px; }
+  .nav { display: flex; }
+  .burger, .drawer { display: none; }
+
+  .section { padding-block: 112px; }
+  .hero { min-height: 780px; }
+  .hero__container { padding-block: 128px; }
+
+  .about { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 64px; align-items: center; }
+  .about__photo { grid-column: span 5; }
+  .about__body { grid-column: span 7; }
+  .about__img { aspect-ratio: 3 / 4; }
+
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .exp { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+  .exp__intro { grid-column: span 4; }
+  .pillars { grid-column: span 8; }
+
+  .gal--wide { grid-column: span 6; }
+  .gal--sm { grid-column: span 3; }
+  .gal--wide .gal__media { aspect-ratio: auto; flex: 1; min-height: 340px; }
+
+  .contacts { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
+  .contacts__info { grid-column: span 6; }
+  .reserve { grid-column: span 6; padding: 40px; }
+}
+
+/* ---------- Доступність: зменшений рух ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">До основного вмісту</a>
+
+  <div class="page">
+
+    <!-- 1. ГОЛОВНА ПАНЕЛЬ -->
+    <header class="header">
+      <div class="container header__bar">
+        <a href="#hero" class="logo" aria-label="Aurelia Roastery — На головну">
+          <svg class="logo__mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1"></circle>
+            <path d="M16 6L21 24H18.4L17.2 19.5H14.8L13.6 24H11L16 6ZM16 11.2L15.1 17.5H16.9L16 11.2Z" fill="currentColor"></path>
+          </svg>
+          <span class="logo__text">
+            <span class="logo__name ff-d t-title-lg">AURELIA</span>
+            <span class="logo__sub ff-b t-label-sm">ROASTERY<span class="d-only"> &amp; SALON</span></span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Головна навігація">
+          <a href="#hero" class="nav__link is-active ff-b t-label-lg">Головна</a>
+          <a href="#menu" class="nav__link ff-b t-label-lg">Меню</a>
+          <a href="#about" class="nav__link ff-b t-label-lg">Про нас</a>
+          <a href="#gallery" class="nav__link ff-b t-label-lg">Галерея</a>
+          <a href="#contacts" class="nav__link ff-b t-label-lg">Контакти</a>
+        </nav>
+
+        <div class="header__actions">
+          <button type="button" class="btn btn--header" data-open-booking>
+            <span class="hs-only">БРОНЬ</span><span class="hl-only">ЗАБРОНЮВАТИ</span>
+          </button>
+          <button type="button" class="icon-btn burger" id="menu-toggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="material-symbols-outlined ms-18" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="drawer" aria-hidden="true">
+        <div class="drawer__clip">
+          <div class="drawer__inner">
+            <nav class="drawer__nav" aria-label="Мобільна навігація">
+              <a href="#hero" class="drawer__link is-active ff-b t-label-lg">Головна</a>
+              <a href="#menu" class="drawer__link ff-b t-label-lg">Меню</a>
+              <a href="#about" class="drawer__link ff-b t-label-lg">Про нас</a>
+              <a href="#gallery" class="drawer__link ff-b t-label-lg">Галерея</a>
+              <a href="#contacts" class="drawer__link ff-b t-label-lg">Контакти</a>
+              <button type="button" class="btn btn--block drawer__cta" data-open-booking>ЗАБРОНЮВАТИ СТОЛИК</button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main">
+
+      <!-- 2. ГОЛОВНИЙ ЕКРАН -->
+      <section id="hero" class="hero">
+        <div class="hero__bg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNyCJj4bb3CtzoopXJgDnLU9dduFdP3HlVGRZa27rfoRVOmOiEQoY-7dpD5TOkhR2X_2zubPpx2i-t2tX6dFiqet4dLzmuR0gIyV4ZybY8_UhVlA3So2iCDijvHbN5zKduI9hDdvNv9f-YZ7WpNoI3aCkClMf5-MwnDMq3Hl3iA9O1UQmnMC1pIvD47JwePCTYpy-zllTZdcsyfS5aJ8V5TgqAL_G0sSkNxQbAhryiCJT7C5VuJg" alt="Чорна порцелянова чашка еспресо із золотим обідком" fetchpriority="high" decoding="async">
+          <div class="hero__shade hero__shade--m"></div>
+          <div class="hero__shade hero__shade--r"></div>
+          <div class="hero__shade hero__shade--t"></div>
+        </div>
+
+        <div class="container hero__container">
+          <div class="hero__inner" data-stagger>
+            <div class="eyebrow eyebrow--hero reveal" data-reveal>
+              <span class="ff-b t-label-sm tr-widest uc c-primary">
+                <span class="m-only">КИЇВ • SPECIALTY SALON</span><span class="d-only">ЗАСНОВАНО У КИЄВІ • SPECIALTY COFFEE SALON</span>
+              </span>
+            </div>
+
+            <h1 class="hero__title ff-d t-display-lg reveal" data-reveal>МИСТЕЦТВО ДОСКОНАЛОЇ КАВИ</h1>
+
+            <p class="hero__text ff-b t-body-md reveal" data-reveal>
+              Ексклюзивні мікролоти з високогірних плантацій світу, авторське обсмаження та тиха розкіш кожної деталі.<span class="d-only"> Відкрийте еталонний смак у самому серці міста.</span>
+            </p>
+
+            <div class="hero__actions reveal" data-reveal>
+              <a href="#menu" class="btn btn--block">ПЕРЕГЛЯНУТИ МЕНЮ</a>
+              <button type="button" class="btn btn--block btn--secondary" data-open-booking>ДЕГУСТАЦІЙНИЙ СТОЛИК</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ПРО НАС -->
+      <section id="about" class="section section--low">
+        <div class="container about">
+          <div class="about__photo reveal" data-reveal>
+            <div class="about__frame">
+              <div class="about__img">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBT7J0lj91Vm95LM02zlozlZxNyetR-nthXu-QQpeu6BkFINTMrP9eUYzfdCeabE8ov-jP4LAvaGqHBsU8I3ZIP5aAp-qmOlcZ697Upi_V3OahdgkEJXgbMsIFL3atoSmRKxN8ewIBX8g4gIE7XxMYIrfC2LC9ZtbxTj7N4XMz9Y6_2CFeXm5eJF7CHXXoGVANIeosEDtYRSrlpDmS7rweNHnHeWJmBc_pi28wjhB8QfNEVoN-jfqL2" alt="Свіжообсмажені кавові зерна у латунній лопатці" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+
+          <div class="about__body" data-stagger>
+            <div class="eyebrow reveal" data-reveal><span class="ff-b t-label-sm tr-widest uc c-primary">ПРО НАС</span></div>
+            <h2 class="ff-d t-display-md reveal" data-reveal>
+              <span class="m-only">Філософія досконалості</span><span class="d-only">Філософія повільної досконалості</span>
+            </h2>
+            <p class="ff-b t-body-md c-variant m-only-b reveal" data-reveal>
+              Aurelia Roastery перетворює щоденний кавовий ритуал на високу гастрономічну подію. Ми обираємо лише рідкісні лоти врожаю з оцінкою 88+ балів SCA та обсмажуємо їх малими партіями.
+            </p>
+            <p class="about__lead ff-b t-body-lg c-variant d-only-b reveal" data-reveal>
+              Aurelia Roastery народилася з прагнення перетворити щоденний кавовий ритуал на високу гастрономічну подію. Ми співпрацюємо безпосередньо з фермами Ефіопії, Колумбії та Панами, обираючи лише рідкісні лоти врожаю з оцінкою 88+ балів за шкалою SCA.
+            </p>
+            <p class="about__lead ff-b t-body-md c-variant d-only-b reveal" data-reveal>
+              Кожна партія обсмажується малими обсягами під пильним наглядом нашого шеф-роастера, щоб розкрити глибину темного какао, прянощів та квіткового меду без жодної гіркоти.
+            </p>
+            <div class="stats reveal" data-reveal>
+              <div class="stat"><span class="stat__num ff-d t-headline-lg">88+</span><span class="stat__label ff-b t-label-sm uc c-variant">Балів SCA</span></div>
+              <div class="stat"><span class="stat__num ff-d t-headline-lg">12</span><span class="stat__label ff-b t-label-sm uc c-variant">Мікролотів</span></div>
+              <div class="stat"><span class="stat__num ff-d t-headline-lg">48 год</span><span class="stat__label ff-b t-label-sm uc c-variant"><span class="m-only">Свіжість</span><span class="d-only">Від обсмаження</span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ФІРМОВЕ МЕНЮ -->
+      <section id="menu" class="section section--base">
+        <div class="container">
+          <div class="sec-row">
+            <div class="sec-head reveal" data-reveal>
+              <div class="eyebrow"><span class="ff-b t-label-sm tr-widest uc c-primary">КОЛЕКЦІЯ СМАКІВ</span></div>
+              <h2 class="ff-d t-display-md">Фірмове меню</h2>
+            </div>
+
+            <div class="tabs reveal" data-reveal role="tablist" aria-label="Фільтр меню">
+              <button type="button" role="tab" id="tab-all" aria-selected="true" aria-controls="menu-grid" data-filter="all" class="tab ff-b t-label-lg">
+                <span class="m-only">Усі</span><span class="d-only">Усі напої</span>
+              </button>
+              <button type="button" role="tab" id="tab-classic" aria-selected="false" aria-controls="menu-grid" data-filter="classic" tabindex="-1" class="tab ff-b t-label-lg">Класика</button>
+              <button type="button" role="tab" id="tab-signature" aria-selected="false" aria-controls="menu-grid" data-filter="signature" tabindex="-1" class="tab ff-b t-label-lg">Авторські</button>
+            </div>
+          </div>
+
+          <div id="menu-grid" class="cards" role="tabpanel" aria-labelledby="tab-all" data-stagger>
+            <article data-category="classic" class="card reveal" data-reveal>
+              <div class="card__media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBt7tK6ntXPW3IlBa4rs1gGkeDnRc2p0haUwcJtAqVDDniZFM5N7FnGLVEsPWsWiJskqqirCbUBKQQgLB6-TOSSVFRPN1iY1wufnlc5E54fzfbvCHRRZ7_SS9_fVa3SxL9JIG6sPY4jpyVM0sq2l4LSHz_pTYGBQsqkcEb8AkYzpyAFigwwr5dTnnt__utciGS38_UyEz8U1Om8TGaG8JRQyldbpc7bz2hbJW5BaTNyJzsx_iZQew" alt="Еспресо Нуар" loading="lazy" decoding="async"></div>
+              <div class="card__body">
+                <div class="card__text">
+                  <header class="card__head"><h3 class="ff-d t-title-lg">Еспресо Нуар</h3><span class="price ff-b t-title-md">140 ₴</span></header>
+                  <p class="ff-b t-body-md c-variant">Подвійний шот Ефіопії Їргачеф із щільною крема та нотами чорного шоколаду.</p>
+                </div>
+                <span class="card__tag ff-b t-label-sm tr-widest uc">60 мл • Моносорт</span>
+              </div>
+            </article>
+
+            <article data-category="classic" class="card reveal" data-reveal>
+              <div class="card__media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrB0p7M9ck5p0QXyGKEYtr0PX7ZqAZbxZfS_6mfGKH7qd09dkXP6B5tBlfW8YoggZRpRk4ANeFHku84Y5WredNGU7c8g6ImmYtoZdbzKsdGAQyeMuuaIcd2A8D6QnS8qZ3ts7_qZt2Z9g-pDtAwlHlfofl6oAqFe92J_oQdkfPK49PhlbqZUY5Ab90ehJsNbZjPnEu77HO_7YLw9Rfi0c1i5LDc1jVL5DFDYx6CK3cijNB7b35Us_2iN1g" alt="Капучино Рояль" loading="lazy" decoding="async"></div>
+              <div class="card__body">
+                <div class="card__text">
+                  <header class="card__head"><h3 class="ff-d t-title-lg">Капучино Рояль</h3><span class="price ff-b t-title-md">185 ₴</span></header>
+                  <p class="ff-b t-body-md c-variant">Подвійний рістрето під шовковистою глянцевою мікропіною фермерського молока.</p>
+                </div>
+                <span class="card__tag ff-b t-label-sm tr-widest uc">180 мл • Класика</span>
+              </div>
+            </article>
+
+            <article data-category="classic" class="card reveal" data-reveal>
+              <div class="card__media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAbNtJPh6Sl-87NBSyjw9q9YqmexEUfowszhM69HtDPnmoFnKh-_6lK111f6yhl33m7uJaG5CS7K83K3VULZceqs-WZ4okuskT06FNBLps0fs19ZedqSk84etuao83cmRTEo-zNzJH1WTN4RLsjT3pXBApCMKZDaGo5L3-eYIQz14WXvllbU2rWrfhX92FwaWZd6yxu3t-8tuExKtJmCvWfVnbiE-t0T5LNzJQVAS3Oo5taGw" alt="Лате Мадагаскар" loading="lazy" decoding="async"></div>
+              <div class="card__body">
+                <div class="card__text">
+                  <header class="card__head"><h3 class="ff-d t-title-lg">Лате Мадагаскар</h3><span class="price ff-b t-title-md">210 ₴</span></header>
+                  <p class="ff-b t-body-md c-variant">Делікатне поєднання еспресо, вершкового молока та <span class="d-only">натуральної </span>бурбонської ванілі.</p>
+                </div>
+                <span class="card__tag ff-b t-label-sm tr-widest uc">250 мл • Ніжний баланс</span>
+              </div>
+            </article>
+
+            <article data-category="signature" class="card reveal" data-reveal>
+              <div class="card__media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAg7UcdbZ1CkgrE_ZHvoA4zNWsqxG1zD-VS4Xo9-UzvixpehVUrCuGt9P9vCTetzUZz9UwgN-iCFMd3BRNVanARJwBx8SgSa0yPBj2zJNKcO1bSuwBTQLHjtd6Cz_D3h4-DWj3FZD30NlVf44ZzT62Q0sszLpG7pptm8xdmJRrJPOsmt0pZWWi14Rk8TTdcwOlbwjZ2b-w1RNebin-Irn4ocx8nQYamWe4qqqH_9kn427gRlYtYoT23" alt="Золота Аурелія" loading="lazy" decoding="async"></div>
+              <div class="card__body">
+                <div class="card__text">
+                  <header class="card__head"><h3 class="ff-d t-title-lg">Золота Аурелія</h3><span class="price ff-b t-title-md">290 ₴</span></header>
+                  <p class="ff-b t-body-md c-variant">Авторський напій на основі Гейші з шафраном, кардамоном і сусальним золотом 24К.</p>
+                </div>
+                <span class="card__tag ff-b t-label-sm tr-widest uc">160 мл • Авторський</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. НАШ ДОСВІД -->
+      <section id="experience" class="section section--mid">
+        <div class="container exp">
+          <div class="exp__intro reveal" data-reveal>
+            <div class="eyebrow"><span class="ff-b t-label-sm tr-widest uc c-primary">СТАНДАРТ ЯКОСТІ</span></div>
+            <h2 class="ff-d t-display-md"><span class="m-only">Наш досвід</span><span class="d-only">Наш досвід та майстерність</span></h2>
+            <p class="ff-b t-body-md c-variant d-only-b">Досконалий смак народжується на перетині безкомпромісної сировини, точного обладнання та гостинності без зайвої метушні.</p>
+          </div>
+
+          <div class="pillars" data-stagger>
+            <article class="pillar reveal" data-reveal>
+              <header class="pillar__head"><span class="material-symbols-outlined ms-26" aria-hidden="true">diamond</span><h3 class="ff-d t-title-lg">Преміальні інгредієнти</h3></header>
+              <p class="ff-b t-body-md c-variant"><span class="m-only">Мадагаскарська ваніль, какао-боби Кріолло, фермерські вершки та мінералізована вода.</span><span class="d-only">Мадагаскарська ваніль, какао-боби Кріолло, фермерські вершки та мінералізована вода з точним контролем pH.</span></p>
+            </article>
+            <article class="pillar reveal" data-reveal>
+              <header class="pillar__head"><span class="material-symbols-outlined ms-26" aria-hidden="true">award_star</span><h3 class="ff-d t-title-lg">Професійні бариста</h3></header>
+              <p class="ff-b t-body-md c-variant"><span class="m-only">Сертифіковані Q-грейдери та призери чемпіонатів, що калібрують кожен помел.</span><span class="d-only">Сертифіковані Q-грейдери та призери чемпіонатів, які калібрують кожен помел під вологість і температуру дня.</span></p>
+            </article>
+            <article class="pillar reveal" data-reveal>
+              <header class="pillar__head"><span class="material-symbols-outlined ms-26" aria-hidden="true">eco</span><h3 class="ff-d t-title-lg"><span class="m-only">Відібрані зерна</span><span class="d-only">Ретельно відібрані зерна</span></h3></header>
+              <p class="ff-b t-body-md c-variant"><span class="m-only">Лімітовані мікролоти з висоти понад 1800 метрів у вакуумних контейнерах.</span><span class="d-only">Лімітовані мікролоти, зібрані вручну на висоті понад 1800 метрів і доставлені вакуумними контейнерами.</span></p>
+            </article>
+            <article class="pillar reveal" data-reveal>
+              <header class="pillar__head"><span class="material-symbols-outlined ms-26" aria-hidden="true">weekend</span><h3 class="ff-d t-title-lg">Ексклюзивна атмосфера</h3></header>
+              <p class="ff-b t-body-md c-variant"><span class="m-only">Латунне світло, темний горіх, оксамит та камерна акустика для спокійних розмов.</span><span class="d-only">Приглушене латунне світло, темний горіх, оксамитові крісла та камерна акустика для спокійних розмов.</span></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ГАЛЕРЕЯ -->
+      <section id="gallery" class="section section--lowest">
+        <div class="container">
+          <div class="sec-row">
+            <div class="sec-head reveal" data-reveal>
+              <div class="eyebrow"><span class="ff-b t-label-sm tr-widest uc c-primary">ЕСТЕТИКА ПРОСТОРУ</span></div>
+              <h2 class="ff-d t-display-md">Журнальна галерея</h2>
+            </div>
+            <p class="sec-row__note ff-b t-body-md c-variant d-only-b reveal" data-reveal>Інтер'єр, ритуал альтернативного заварювання та авторські десерти, створені в пару до нашої кави.</p>
+          </div>
+
+          <div class="gallery" data-stagger>
+            <figure class="gal gal--wide reveal" data-reveal tabindex="0" role="button" aria-label="Відкрити фото: Камерний салон">
+              <div class="gal__media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBeFTIJSXSZNIxHKB0iRSjvQynBvbSQlJp0VPHdqR7oZu8-keTzsauGc8ZoRaRa52lgl4dsJ1QVRNx1nAczI5qKRwSSyxHH1v0RByGtGy6uPMBC7XoOAtGQqNFNCzaJ9vq1r72ZmyM9vzlOeffzVAo3XOKu5g3WvjO60Navmfh_DI-NNfvMz_EVEp2wRQihEyFytOM8w3jOEe2NinILGb1KjRV--_1rC0xbzlgxH8UNw5PZH4SovyLzdw" alt="Інтер'єр кавового салону Aurelia" loading="lazy" decoding="async"></div>
+              <figcaption class="gal__cap">
+                <span class="gal__kicker ff-b t-label-sm tr-widest uc">ІНТЕР'ЄР</span>
+                <span class="gal__title ff-d t-title-lg">Камерний салон</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gal gal--sm reveal" data-reveal tabindex="0" role="button" aria-label="Відкрити фото: Точність екстракції">
+              <div class="gal__media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBOaqvQHu_lsbZAS5SfI68lSEmuRWdCpnH3Ne3Xp0Ef3kKpRgbAgF-VCDaG-9fLXOkDm195x-AwsH1zjwS4nIzGSVVJz9-66uhk-Rfwml39yISMYMO1AXwuWGUqubfKrwOyDQHP-KyaXxBxTUpcCf_3VveC22eTkUo9arj9fdFCRHWc_kZqHU2Sz6ueLIJFO7J344Yy38OfsdCyN96wfTzZGXC5ONx-UBdbKQfZIIoJZFbuNFCO33ScN47a" alt="Заварювання фільтр-кави бариста" loading="lazy" decoding="async"></div>
+              <figcaption class="gal__cap">
+                <span class="gal__kicker ff-b t-label-sm tr-widest uc">РИТУАЛ</span>
+                <span class="gal__title ff-d t-title-lg"><span class="m-only">Екстракція</span><span class="d-only">Точність екстракції</span></span>
+              </figcaption>
+            </figure>
+
+            <figure class="gal gal--sm reveal" data-reveal tabindex="0" role="button" aria-label="Відкрити фото: Трюфельний тарт">
+              <div class="gal__media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBZVHL01ay7RmPlYTpZNdplQAMMoFHfNEQaBmkdx9oWiK_-VMEeXV7hbw_ATzxdO6j0pSydZVVNR8D0UUBy9kyAvrxYrrTkR4AwU6hLGSEzRDNgzWwM8VE65k2S9o1rqInyFMiy5n43tNSGuXwFKZfGtO8vQ6XSoXFTCWkbgdssGjm2IGyN8G_POrMEqpXCE_IPAthRubuGHUBGuRkFRHAbP6mjYmBkGkShGvI4tv_tn4I7_jJQ-exFjQ" alt="Шоколадно-горіховий десерт із золотим листком" loading="lazy" decoding="async"></div>
+              <figcaption class="gal__cap">
+                <span class="gal__kicker ff-b t-label-sm tr-widest uc"><span class="m-only">ДЕСЕРТИ</span><span class="d-only">ПАТИСЕРІЯ</span></span>
+                <span class="gal__title ff-d t-title-lg">Трюфельний тарт</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. КОНТАКТИ -->
+      <section id="contacts" class="section section--low">
+        <div class="container contacts">
+          <div class="contacts__info reveal" data-reveal>
+            <div class="sec-head">
+              <div class="eyebrow"><span class="ff-b t-label-sm tr-widest uc c-primary">ВІЗИТ ДО САЛОНУ</span></div>
+              <h2 class="ff-d t-display-md">Контакти та графік</h2>
+            </div>
+
+            <div class="info-grid">
+              <div class="info">
+                <span class="ff-b t-label-sm tr-widest uc c-primary">АДРЕСА</span>
+                <p class="ff-b t-body-lg">вул. Мала Житомирська, 14<span class="m-only">, Київ</span></p>
+                <p class="ff-b t-body-md c-variant d-only-b">Київ, Україна</p>
+              </div>
+              <div class="info">
+                <span class="ff-b t-label-sm tr-widest uc c-primary">ГРАФІК РОБОТИ</span>
+                <p class="ff-b t-body-lg tnum">Пн – Нд: 08:00 – 22:00</p>
+                <p class="ff-b t-body-md c-variant d-only-b">Дегустації щовечора о 19:00</p>
+              </div>
+              <div class="info">
+                <span class="ff-b t-label-sm tr-widest uc c-primary">ТЕЛЕФОН</span>
+                <a href="tel:+380442904812" class="link-hover ff-b t-body-lg tnum">+38 (044) 290-48-12</a>
+              </div>
+              <div class="info">
+                <span class="ff-b t-label-sm tr-widest uc c-primary">СОЦІАЛЬНІ МЕРЕЖІ</span>
+                <div class="socials">
+                  <a href="#" class="link-hover ff-b t-label-lg" data-social="Instagram">Instagram</a>
+                  <span class="socials__dot">•</span>
+                  <a href="#" class="link-hover ff-b t-label-lg" data-social="Facebook">Facebook</a>
+                  <span class="socials__dot">•</span>
+                  <a href="#" class="link-hover ff-b t-label-lg" data-social="Telegram">Telegram</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reserve reveal" data-reveal>
+            <div class="reserve__text">
+              <span class="ff-b t-label-sm tr-widest uc c-primary">ПРИВАТНЕ БРОНЮВАННЯ</span>
+              <h3 class="ff-d t-headline-md"><span class="m-only">Зарезервуйте столик</span><span class="d-only">Зарезервуйте столик на зручний час</span></h3>
+              <p class="ff-b t-body-md c-variant d-only-b">Оберіть бажаний час для ділової зустрічі, вечірньої кавової церемонії або дегустації рідкісних мікролотів.</p>
+            </div>
+            <button type="button" class="btn btn--block btn--reserve" data-open-booking>
+              <span class="material-symbols-outlined ms-18" aria-hidden="true">calendar_month</span>
+              <span>ЗАБРОНЮВАТИ СТОЛИК</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. НИЖНЯ ЧАСТИНА САЙТУ -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="logo logo--footer">
+          <svg class="logo__mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1"></circle>
+            <path d="M16 6L21 24H18.4L17.2 19.5H14.8L13.6 24H11L16 6ZM16 11.2L15.1 17.5H16.9L16 11.2Z" fill="currentColor"></path>
+          </svg>
+          <span class="logo__text">
+            <span class="logo__name ff-d t-title-lg">AURELIA<span class="m-only"> ROASTERY</span></span>
+            <span class="logo__sub ff-b t-label-sm d-only">КИЇВ • SPECIALTY COFFEE</span>
+          </span>
+        </div>
+
+        <nav class="footer__nav" aria-label="Навігація в підвалі">
+          <a href="#hero" class="link-hover ff-b t-label-lg">Головна</a>
+          <a href="#menu" class="link-hover ff-b t-label-lg">Меню</a>
+          <a href="#about" class="link-hover ff-b t-label-lg">Про нас</a>
+          <a href="#gallery" class="link-hover ff-b t-label-lg">Галерея</a>
+          <a href="#contacts" class="link-hover ff-b t-label-lg">Контакти</a>
+        </nav>
+
+        <div class="footer__meta">
+          <span class="ff-b t-body-md c-variant d-only">вул. Мала Житомирська, 14 • +38 (044) 290-48-12</span>
+          <span class="ff-b t-label-sm c-outline"><span class="m-only">© 2026 AURELIA ROASTERY. КИЇВ.</span><span class="d-only">© 2026 AURELIA ROASTERY. УСІ ПРАВА ЗАХИЩЕНО.</span></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" aria-hidden="true">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <div class="modal__title">
+          <span class="ff-b t-label-sm tr-widest uc c-primary">РЕЗЕРВАЦІЯ</span>
+          <h3 id="booking-modal-title" class="ff-d t-headline-md">Бронювання столика</h3>
+        </div>
+        <button type="button" class="icon-btn icon-btn--low" aria-label="Закрити вікно" data-close-modal>
+          <span class="material-symbols-outlined ms-18" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="booking-form" class="form" novalidate>
+        <div class="field" data-field="name">
+          <label for="guest-name" class="ff-b t-label-sm tr-wider uc c-variant">Ваше ім'я</label>
+          <input id="guest-name" name="name" type="text" autocomplete="name" placeholder="Олександр Коваль" class="input ff-b t-body-md" aria-describedby="err-name">
+          <p id="err-name" class="field__error ff-b t-label-sm" role="alert"></p>
+        </div>
+        <div class="form__row">
+          <div class="field" data-field="guests">
+            <label for="guest-count" class="ff-b t-label-sm tr-wider uc c-variant">Гостей</label>
+            <select id="guest-count" name="guests" class="input input--select ff-b t-body-md">
+              <option value="2">2 гості</option>
+              <option value="4">4 гості</option>
+              <option value="6">6 гостей</option>
+            </select>
+          </div>
+          <div class="field" data-field="time">
+            <label for="guest-time" class="ff-b t-label-sm tr-wider uc c-variant">Час</label>
+            <input id="guest-time" name="time" type="time" value="18:30" class="input ff-b t-body-md" aria-describedby="err-time">
+            <p id="err-time" class="field__error ff-b t-label-sm" role="alert"></p>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--block form__submit" id="booking-submit">
+          <span class="m-only">ПІДТВЕРДИТИ</span><span class="d-only">ПІДТВЕРДИТИ БРОНЮВАННЯ</span>
+        </button>
+      </form>
+
+      <div id="booking-success" class="success" hidden>
+        <span class="material-symbols-outlined ms-36" aria-hidden="true">check_circle</span>
+        <p class="ff-d t-title-lg"><span class="m-only">Столик заброньовано</span><span class="d-only">Столик успішно заброньовано</span></p>
+        <p class="ff-b t-body-md c-variant"><span class="m-only">Чекаємо на вас у Aurelia Roastery.</span><span class="d-only">Чекаємо на вас у Aurelia Roastery. Деталі надіслано у SMS.</span></p>
+        <p id="success-summary" class="ff-b t-body-md c-on"></p>
+        <p class="success__demo ff-b t-label-sm tr-wider uc">Демо-режим · дані нікуди не надсилаються</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд фото" aria-hidden="true">
+    <button type="button" class="icon-btn icon-btn--low lightbox__close" aria-label="Закрити перегляд" data-close-lightbox>
+      <span class="material-symbols-outlined ms-18" aria-hidden="true">close</span>
+    </button>
+    <button type="button" class="icon-btn icon-btn--low lightbox__nav lightbox__nav--prev" aria-label="Попереднє фото" data-lb-prev>
+      <span class="material-symbols-outlined ms-18" aria-hidden="true">chevron_left</span>
+    </button>
+    <figure class="lightbox__figure">
+      <div class="lightbox__frame"><img id="lightbox-img" src="" alt=""></div>
+      <figcaption class="lightbox__cap">
+        <span id="lightbox-kicker" class="ff-b t-label-sm tr-widest uc c-primary"></span>
+        <span id="lightbox-title" class="ff-d t-title-lg"></span>
+        <span id="lightbox-count" class="ff-b t-label-sm c-outline"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="icon-btn icon-btn--low lightbox__nav lightbox__nav--next" aria-label="Наступне фото" data-lb-next>
+      <span class="material-symbols-outlined ms-18" aria-hidden="true">chevron_right</span>
+    </button>
+  </div>
+
+  <div id="toast" class="toast ff-b t-label-lg" role="status" aria-live="polite"></div>
+
+  <script>
+/* Aurelia Roastery — демонстраційна функціональність (працює локально, без серверів) */
+(() => {
+  'use strict';
+
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DESKTOP_NAV = window.matchMedia('(min-width: 1024px)');
+
+  /* ---------- Scroll lock (модальні вікна) ---------- */
+  let locks = 0;
+  const lockScroll = () => {
+    if (locks++ === 0) {
+      const sbw = window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.setProperty('--sbw', sbw + 'px');
+      document.body.classList.add('is-locked');
+    }
+  };
+  const unlockScroll = () => {
+    if (locks > 0 && --locks === 0) document.body.classList.remove('is-locked');
+  };
+
+  /* ---------- Focus trap ---------- */
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea, [tabindex]:not([tabindex="-1"])';
+  const trapTab = (e, container) => {
+    if (e.key !== 'Tab') return;
+    const items = $$(FOCUSABLE, container).filter(el => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
+
+  /* ---------- Toast ---------- */
+  const toast = $('#toast');
+  let toastTimer;
+  const showToast = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-show'), 2600);
+  };
+
+  /* ---------- Мобільне меню ---------- */
+  const burger = $('#menu-toggle');
+  const drawer = $('#mobile-menu');
+  const burgerIcon = $('.material-symbols-outlined', burger);
+
+  const setMenu = (open) => {
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+    burgerIcon.textContent = open ? 'close' : 'menu';
+  };
+  const menuOpen = () => drawer.classList.contains('is-open');
+
+  burger.addEventListener('click', () => setMenu(!menuOpen()));
+  document.addEventListener('click', (e) => {
+    if (menuOpen() && !e.target.closest('.header')) setMenu(false);
+  });
+  DESKTOP_NAV.addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+  /* ---------- Плавне прокручування до секцій ---------- */
+  $$('a[href^="#"]').forEach(link => {
+    const hash = link.getAttribute('href');
+    if (hash.length < 2) return;
+    link.addEventListener('click', (e) => {
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      setMenu(false);
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      try { history.pushState(null, '', hash); } catch (_) { /* ізольований фрейм: адресний рядок не оновлюємо */ }
+    });
+  });
+
+  /* ---------- Підсвітка активного пункту навігації ---------- */
+  const navLinks = $$('.nav__link, .drawer__link');
+  const spyIds = ['hero', 'about', 'menu', 'experience', 'gallery', 'contacts'];
+  const spySections = spyIds.map(id => document.getElementById(id));
+  let currentSpy = 'hero';
+
+  const updateSpy = () => {
+    const header = $('.header').offsetHeight;
+    const line = header + window.innerHeight * 0.3;
+    let active = 'hero';
+    spySections.forEach(sec => { if (sec.getBoundingClientRect().top <= line) active = sec.id; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = 'contacts';
+    if (active === 'experience') active = null; // розділ відсутній у навігації
+    if (active === currentSpy) return;
+    currentSpy = active;
+    navLinks.forEach(a => {
+      const on = active && a.getAttribute('href') === '#' + active;
+      a.classList.toggle('is-active', !!on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  };
+  let spyTick = false;
+  window.addEventListener('scroll', () => {
+    if (spyTick) return;
+    spyTick = true;
+    requestAnimationFrame(() => { updateSpy(); spyTick = false; });
+  }, { passive: true });
+  window.addEventListener('resize', updateSpy);
+  updateSpy();
+
+  /* ---------- Фільтрація меню ---------- */
+  const tabs = $$('.tab');
+  const cards = $$('.card');
+
+  const applyFilter = (tab) => {
+    const filter = tab.dataset.filter;
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    $('#menu-grid').setAttribute('aria-labelledby', tab.id);
+    let i = 0;
+    cards.forEach(card => {
+      const show = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !show;
+      card.classList.remove('is-entering');
+      if (show) {
+        card.classList.add('is-visible');
+        card.style.setProperty('--i', i++);
+        void card.offsetWidth; // перезапуск анімації
+        card.classList.add('is-entering');
+      }
+    });
+  };
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => applyFilter(tab));
+    tab.addEventListener('keydown', (e) => {
+      const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      const next = tabs[(idx + dir + tabs.length) % tabs.length];
+      next.focus();
+      applyFilter(next);
+    });
+  });
+
+  /* ---------- Модальне вікно бронювання ---------- */
+  const modal = $('#booking-modal');
+  const form = $('#booking-form');
+  const success = $('#booking-success');
+  const submitBtn = $('#booking-submit');
+  const nameInput = $('#guest-name');
+  const timeInput = $('#guest-time');
+  const guestsSelect = $('#guest-count');
+  let modalOpener = null;
+
+  const setError = (fieldName, message) => {
+    const field = $(`[data-field="${fieldName}"]`, form);
+    const input = $('.input', field);
+    const err = $('.field__error', field);
+    field.classList.toggle('has-error', !!message);
+    if (err) err.textContent = message || '';
+    if (message) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  };
+  const clearErrors = () => { setError('name', ''); setError('time', ''); };
+
+  const validateName = () => {
+    const v = nameInput.value.trim();
+    let msg = '';
+    if (!v) msg = 'Вкажіть, будь ласка, ваше ім’я';
+    else if (v.length < 2) msg = 'Ім’я має містити щонайменше 2 символи';
+    else if (!/^[\p{L}][\p{L}\s'’.\-]*$/u.test(v)) msg = 'Використовуйте лише літери';
+    setError('name', msg);
+    return !msg;
+  };
+  const validateTime = () => {
+    const v = timeInput.value;
+    let msg = '';
+    if (!v) msg = 'Оберіть час візиту';
+    else if (v < '08:00' || v > '22:00') msg = 'Ми працюємо з 08:00 до 22:00';
+    setError('time', msg);
+    return !msg;
+  };
+
+  const openBooking = (opener) => {
+    modalOpener = opener || document.activeElement;
+    form.reset();
+    clearErrors();
+    form.hidden = false;
+    success.hidden = true;
+    submitBtn.disabled = false;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    lockScroll();
+    setTimeout(() => nameInput.focus({ preventScroll: true }), 120);
+  };
+  const closeBooking = () => {
+    if (!modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    unlockScroll();
+    if (modalOpener && typeof modalOpener.focus === 'function') modalOpener.focus({ preventScroll: true });
+  };
+
+  $$('[data-open-booking]').forEach(btn => btn.addEventListener('click', () => {
+    setMenu(false);
+    openBooking(btn);
+  }));
+  $$('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeBooking));
+  modal.addEventListener('mousedown', (e) => { if (e.target === modal) closeBooking(); });
+  modal.addEventListener('keydown', (e) => trapTab(e, modal));
+
+  nameInput.addEventListener('input', () => { if ($('[data-field="name"]').classList.contains('has-error')) validateName(); });
+  nameInput.addEventListener('blur', () => { if (nameInput.value) validateName(); });
+  timeInput.addEventListener('input', () => { if ($('[data-field="time"]').classList.contains('has-error')) validateTime(); });
+  timeInput.addEventListener('change', validateTime);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const okName = validateName();
+    const okTime = validateTime();
+    if (!okName) { nameInput.focus(); return; }
+    if (!okTime) { timeInput.focus(); return; }
+
+    // Демонстраційне "надсилання" — без сервера
+    submitBtn.disabled = true;
+    setTimeout(() => {
+      const guests = guestsSelect.options[guestsSelect.selectedIndex].text;
+      $('#success-summary').textContent = `${nameInput.value.trim()} · ${guests} · ${timeInput.value}`;
+      form.hidden = true;
+      success.hidden = false;
+      $('.icon-btn', modal).focus({ preventScroll: true });
+    }, reduceMotion ? 0 : 600);
+  });
+
+  /* ---------- Галерея: перегляд фото ---------- */
+  const lightbox = $('#lightbox');
+  const lbImg = $('#lightbox-img');
+  const gallery = $$('.gal').map(fig => ({
+    src: $('img', fig).currentSrc || $('img', fig).src,
+    alt: $('img', fig).alt,
+    kickerEl: $('.gal__kicker', fig),
+    titleEl: $('.gal__title', fig),
+    el: fig,
+  }));
+  let lbIndex = 0;
+  let lbOpener = null;
+
+  const renderLightbox = (swap) => {
+    const item = gallery[lbIndex];
+    const apply = () => {
+      lbImg.src = item.src;
+      lbImg.alt = item.alt;
+      $('#lightbox-kicker').textContent = item.kickerEl.innerText.trim();
+      $('#lightbox-title').textContent = item.titleEl.innerText.trim();
+      $('#lightbox-count').textContent = `${lbIndex + 1} / ${gallery.length}`;
+      lbImg.classList.remove('is-swapping');
+    };
+    if (swap && !reduceMotion) {
+      lbImg.classList.add('is-swapping');
+      setTimeout(apply, 180);
+    } else apply();
+  };
+  const openLightbox = (i, opener) => {
+    lbIndex = i;
+    lbOpener = opener;
+    renderLightbox(false);
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    lockScroll();
+    $('[data-close-lightbox]', lightbox).focus({ preventScroll: true });
+  };
+  const closeLightbox = () => {
+    if (!lightbox.classList.contains('is-open')) return;
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    unlockScroll();
+    if (lbOpener) lbOpener.focus({ preventScroll: true });
+  };
+  const stepLightbox = (dir) => {
+    lbIndex = (lbIndex + dir + gallery.length) % gallery.length;
+    renderLightbox(true);
+  };
+
+  gallery.forEach((item, i) => {
+    item.el.addEventListener('click', () => openLightbox(i, item.el));
+    item.el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i, item.el); }
+    });
+  });
+  $('[data-close-lightbox]', lightbox).addEventListener('click', closeLightbox);
+  $('[data-lb-prev]', lightbox).addEventListener('click', () => stepLightbox(-1));
+  $('[data-lb-next]', lightbox).addEventListener('click', () => stepLightbox(1));
+  lightbox.addEventListener('mousedown', (e) => {
+    if (e.target === lightbox || e.target.classList.contains('lightbox__figure')) closeLightbox();
+  });
+  lightbox.addEventListener('keydown', (e) => trapTab(e, lightbox));
+  let touchX = null;
+  lightbox.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  lightbox.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* ---------- Клавіатура: Esc та стрілки ---------- */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (lightbox.classList.contains('is-open')) closeLightbox();
+      else if (modal.classList.contains('is-open')) closeBooking();
+      else if (menuOpen()) { setMenu(false); burger.focus(); }
+    } else if (lightbox.classList.contains('is-open')) {
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    }
+  });
+
+  /* ---------- Соцмережі (демо) ---------- */
+  $$('[data-social]').forEach(a => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    showToast(`Демо-версія: сторінка ${a.dataset.social} недоступна`);
+  }));
+
+  /* ---------- Анімація появи при прокручуванні ---------- */
+  $$('[data-stagger]').forEach(group => {
+    $$('[data-reveal]', group).forEach((el, i) => el.style.setProperty('--d', (i % 4) * 90 + 'ms'));
+  });
+  const revealEls = $$('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+})();
+
+</script>
+</body>
+</html>
